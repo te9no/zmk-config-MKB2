@@ -1,0 +1,17 @@
+config SAA_SPLIT_ORDER_DELAY_MS
+	int "Delay for central-half key events to keep cross-half order (ms)"
+	default 0
+	range 0 50
+	depends on ZMK_SPLIT_ROLE_CENTRAL
+	help
+	  Hold the central half's own key events this long before the keymap
+	  sees them, so keys from the other half, which arrive later over the
+	  split link, keep their typing order. 0 disables it. The central
+	  half's keys respond later by the same amount.
+
+config SAA_SPLIT_ORDER_LOG
+	bool "Log key position arrival order (diagnostics)"
+	depends on SAA_SPLIT_ORDER_DELAY_MS > 0
+	help
+	  Log every key position event as it arrives and as it is released to
+	  the keymap, with uptime in milliseconds. For measuring split latency.
