@@ -70,3 +70,14 @@ if(CONFIG_ZMK_ZEROSHIFT AND CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_ZMK_INPUT_S
   endfunction()
   cmake_language(DEFER DIRECTORY "${APPLICATION_SOURCE_DIR}" CALL patch_split_input_discovery)
 endif()
+
+# Hold central-half key events so later-arriving split keys keep their order.
+# The listener must precede every other position listener, so put its object
+# first in the app library; tests/test_order_delay.py checks a built map.
+function(saa_order_first)
+  get_target_property(sources app SOURCES)
+  set_property(TARGET app PROPERTY SOURCES "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/src/split_order_delay.c" ${sources})
+endfunction()
+if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_SAA_SPLIT_ORDER_DELAY_MS GREATER 0)
+  cmake_language(DEFER DIRECTORY "${APPLICATION_SOURCE_DIR}" CALL saa_order_first)
+endif()
