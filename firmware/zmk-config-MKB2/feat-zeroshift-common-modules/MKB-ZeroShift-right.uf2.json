@@ -1,11 +1,11 @@
 {
   "artifact": {
     "name": "MKB-ZeroShift-right.uf2",
-    "sha256": "f951e8cff2ba89cce509ad8b5b4a7512a353713c0fec14fa5ce032e1015c543a"
+    "sha256": "284e8c74edfc07444b9e19c5913535b5c97942ebe917fb5146ffdf6616ed9a20"
   },
   "generated": {
-    ".config": "f2668b3eca4d7b64413aef7275cb066b11c5b0894df8f8e2c214ed603f0862b7",
-    "zephyr.dts": "ef632d34abf6824dd7a0bdf1c7fc258353b42765cec10a10cc8398c197ea63ea"
+    ".config": "b0fbd6db995dfe099042e8c1e03eca2d16758f67bf0bedcf2bef71f188f93a14",
+    "zephyr.dts": "963b24db4151c876c62f0e6a59881f52199055449abd07763dcb69d832f1f8e7"
   },
   "inputs": {
     "dependencies": {
@@ -497,7 +497,7 @@
       }
     },
     "source": {
-      "commit": "d47dc4c1183ebe57aa389d2c32d757ce4ea9b87b",
+      "commit": "9e1b1a65c120e251f89e6b4209a3f1d660243787",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -509,12 +509,12 @@
       "untracked": {}
     }
   },
-  "run_id": "48726242801",
+  "run_id": "48728671346",
   "schema": 1,
   "target": {
     "artifact-name": "MKB-ZeroShift-right",
     "board": "xiao_ble//zmk",
     "shield": "MKB_R_Base MKB_R_ZS rgbled_adapter nice_oled",
-    "snippet": "cdc-boot zmk-usb-logging mkb-zeroshift scan-guard"
+    "snippet": "cdc-boot cdc-touch mkb-zeroshift scan-guard"
   }
 }
