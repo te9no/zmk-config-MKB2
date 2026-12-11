@@ -1,0 +1,16 @@
+menuconfig CHARLIEPLEX_GUARD
+    bool "Monitor Charlieplex scan and prepare key wakeup"
+    depends on ZMK_KSCAN_GPIO_CHARLIEPLEX && SOC_SERIES_NRF52X
+
+if CHARLIEPLEX_GUARD
+config CHARLIEPLEX_WAKE_EXCLUDE
+    hex "Drive lines to leave as inputs during sleep (bit per local row)"
+    default 0
+    help
+      Only exclude electrically verified stuck lines. Keys driven by those
+      lines cannot wake the board. Runtime scanning always uses every line.
+config CHARLIEPLEX_UNUSED_POLL_MS
+    int "Slow scan period for sustained unmapped presses (0 disables)"
+    range 0 10
+    default 0
+endif

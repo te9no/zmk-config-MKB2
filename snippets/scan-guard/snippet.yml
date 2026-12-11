@@ -1,0 +1,4 @@
+name: scan-guard
+append:
+  EXTRA_CONF_FILE: guard.conf
+  EXTRA_DTC_OVERLAY_FILE: mekabu.overlay

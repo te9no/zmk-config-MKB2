@@ -15,3 +15,5 @@ config SAA_SPLIT_ORDER_LOG
 	help
 	  Log every key position event as it arrives and as it is released to
 	  the keymap, with uptime in milliseconds. For measuring split latency.
+
+rsource "../src/charlieplex-guard/Kconfig"

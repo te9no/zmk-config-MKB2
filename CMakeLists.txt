@@ -81,3 +81,5 @@ endfunction()
 if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_SAA_SPLIT_ORDER_DELAY_MS GREATER 0)
   cmake_language(DEFER DIRECTORY "${APPLICATION_SOURCE_DIR}" CALL saa_order_first)
 endif()
+
+add_subdirectory(src/charlieplex-guard)

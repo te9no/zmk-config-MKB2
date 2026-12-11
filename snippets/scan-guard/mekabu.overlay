@@ -1,0 +1,7 @@
+/* MKB_*_Base uses D6. LPPS uses polling during operation. */
+#include <dt-bindings/gpio/gpio.h>
+/ {
+    zephyr,user {
+        charlieplex-wake-gpios = <&xiao_d 6 GPIO_ACTIVE_HIGH>;
+    };
+};
