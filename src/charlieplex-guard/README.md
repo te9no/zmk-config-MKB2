@@ -17,11 +17,17 @@ configuration error resumes devices and defers sleep. Explicit soft-off is separ
 
 An unchanged set of unmapped active cells lasting two seconds emits a warning
 once per episode. Decode the hex bitmap with bit = row * width + column.
-The test period is 5 ms while this condition persists. A mapped input restores
+Scan every 5 ms after 2 seconds and every 10 ms after 30 seconds. A mapped input restores
 normal debounce scheduling at the next scan. That first detection can take up
 to one slow interval. Set CONFIG_CHARLIEPLEX_UNUSED_POLL_MS=0 for diagnosis only.
 
-On hardware, collect the warning over USB with hands off and then test typing.
+After failed suspend or wake setup, resume devices and return to idle. Retry
+after 5, 15, 60 and then 300 seconds using the existing activity worker.
+Real activity resets the backoff. Sleep timeouts and wake masks are unchanged.
+
+The regular pair keeps 1200-baud boot entry without USB logging. To investigate
+the warning, replace cdc-touch with zmk-usb-logging in a diagnostic build
+(or add zmk-usb-logging when the trigger shares the Studio port).
 Disconnect USB from both halves and confirm the actual timeout in saved settings.
 Measure idle and sleep current, wake each side with keys on different rows,
 check first and subsequent inputs, split reconnect and pointer operation.

@@ -49,8 +49,9 @@ def main(driver, activity, edt_path, zephyr, out):
                 active_cells |= BIT64(row * config->cells.len + col);
                 continue_scan = true;
             }""")
-    source = source.replace("    if (continue_scan) {", """    if (guard_slow_scan(active_cells, config->cells.len)) {
-        data->scan_time = k_uptime_get() + CONFIG_CHARLIEPLEX_UNUSED_POLL_MS;
+    source = source.replace("    if (continue_scan) {", """    uint32_t guard_delay = guard_scan_delay(active_cells, config->cells.len);
+    if (guard_delay) {
+        data->scan_time = k_uptime_get() + guard_delay;
         k_work_reschedule(&data->work, K_TIMEOUT_ABS_MS(data->scan_time));
     } else if (continue_scan) {""")
     # The polling variant has no interrupt port. disable() already checks use_interrupt.
@@ -61,15 +62,28 @@ def main(driver, activity, edt_path, zephyr, out):
         }
         return kscan_charlieplex_disconnect_all(dev);""").replace(
         "\n\n        return kscan_charlieplex_disable(dev);\n    case PM_DEVICE_ACTION_RESUME:", "\n    case PM_DEVICE_ACTION_RESUME:")
+    power = '#include "policy.h"\n' + power
+    power = power.replace("    if (activity_settings.sleep_ms > 0", """    static struct sleep_retry retry;
+    if (activity_state == ZMK_ACTIVITY_ACTIVE) {
+        retry = (struct sleep_retry){0};
+    }
+    if (activity_settings.sleep_ms > 0""")
+    power = power.replace("        // Put devices in suspend power mode before sleeping", """        if (k_uptime_get() < retry.until) {
+            return;
+        }""")
     power = power.replace("        sys_poweroff();", """        extern int charlieplex_prepare_wake(void);
         int wake_err = charlieplex_prepare_wake();
         if (wake_err) {
             zmk_pm_resume_devices();
-            note_activity();
             LOG_WRN("Key wake unavailable (%d), sleep deferred", wake_err);
             return;
         }
         sys_poweroff();""")
+    power = power.replace("            zmk_pm_resume_devices();", """            zmk_pm_resume_devices();
+            defer_sleep(&retry, k_uptime_get());
+            if (activity_state == ZMK_ACTIVITY_SLEEP) {
+                set_state(ZMK_ACTIVITY_IDLE);
+            }""")
     out.mkdir(exist_ok=True)
     (out / driver.name).write_text(source)
     (out / activity.name).write_text(power)

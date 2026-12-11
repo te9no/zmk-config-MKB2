@@ -2,17 +2,22 @@
 
 #include "policy.h"
 
-static bool guard_slow_scan(uint64_t active, size_t count) {
+static uint32_t guard_scan_delay(uint64_t active, size_t count) {
     static struct scan_watch watch;
-    if (!scan_stalled(&watch, active, MAPPED_CELLS, k_uptime_get_32())) {
-        return false;
+    uint32_t now = k_uptime_get_32();
+    if (!scan_stalled(&watch, active, MAPPED_CELLS, now)) {
+        return 0;
     }
     if (!watch.reported) {
         watch.reported = true;
         LOG_WRN("Unmapped scan active for 2s, width=%u cells=%08x%08x",
                 (unsigned)count, (unsigned)(active >> 32), (unsigned)active);
     }
-    return CONFIG_CHARLIEPLEX_UNUSED_POLL_MS > DT_INST_PROP(0, debounce_scan_period_ms);
+    uint32_t delay = CONFIG_CHARLIEPLEX_UNUSED_POLL_MS;
+    if (delay && now - watch.since >= 30000U) {
+        delay = 10;
+    }
+    return delay > DT_INST_PROP(0, debounce_scan_period_ms) ? delay : 0;
 }
 
 #if IS_ENABLED(CONFIG_ZMK_SLEEP)
