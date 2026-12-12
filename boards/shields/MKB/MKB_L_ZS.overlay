@@ -1,3 +1,4 @@
+#include <behaviors/runtime_macro.dtsi>
 /* Reuse each module's established calibration, pinout and input processors. */
 #include "zeroshift_devices.dtsi"
 #define left_encoder joy_encoder
