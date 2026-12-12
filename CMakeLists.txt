@@ -83,3 +83,33 @@ if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_SAA_SPLIT_ORDER_DELAY_MS GREATER 0)
 endif()
 
 add_subdirectory(src/charlieplex-guard)
+
+# CDC callbacks and the work draining their FIFO share the same USB queue.
+# A full FIFO must yield until the next TX-ready callback.
+if(CONFIG_SHIELD_MKB_L_ZS AND CONFIG_ZMK_STUDIO_TRANSPORT_UART AND CONFIG_UART_INTERRUPT_DRIVEN)
+  function(mkb_patch_studio_tx)
+    set(original "${APPLICATION_SOURCE_DIR}/src/studio/uart_rpc_transport.c")
+    set(patched "${CMAKE_CURRENT_BINARY_DIR}/mkb_uart_rpc_transport.c")
+    file(SHA256 "${original}" hash)
+    if(NOT hash STREQUAL "0546cfc06cf7bdb1e30145a5dcfe5f4b9d2b28a723b2c383b9ab292f6c185977")
+      message(FATAL_ERROR "Review Studio UART backpressure fix against updated ZMK")
+    endif()
+    get_target_property(sources app SOURCES)
+    list(FIND sources "${original}" idx)
+    if(idx EQUAL -1)
+      message(FATAL_ERROR "Studio UART source not found")
+    endif()
+    file(READ "${original}" code)
+    string(REPLACE "if (claim_len == 0) {\n                continue;"
+                   "if (claim_len == 0) {\n                break;" code "${code}")
+    string(REPLACE "ring_buf_get_finish(tx_buf, MAX(sent, 0));"
+                   "ring_buf_get_finish(tx_buf, MAX(sent, 0));\n            if (sent < (int)claim_len) {\n                break;\n            }"
+                   code "${code}")
+    file(WRITE "${patched}" "${code}")
+    list(REMOVE_AT sources ${idx})
+    list(INSERT sources ${idx} "${patched}")
+    set_property(TARGET app PROPERTY SOURCES "${sources}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${original}")
+  endfunction()
+  cmake_language(DEFER DIRECTORY "${APPLICATION_SOURCE_DIR}" CALL mkb_patch_studio_tx)
+endif()
