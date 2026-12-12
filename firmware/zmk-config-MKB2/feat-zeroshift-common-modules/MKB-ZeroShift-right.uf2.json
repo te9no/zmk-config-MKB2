@@ -1,10 +1,10 @@
 {
   "artifact": {
     "name": "MKB-ZeroShift-right.uf2",
-    "sha256": "284e8c74edfc07444b9e19c5913535b5c97942ebe917fb5146ffdf6616ed9a20"
+    "sha256": "c43c31a5437485eb2f4d3fbf04e4912ea8c0d7d753fe3ecc2fb4635833d62b73"
   },
   "generated": {
-    ".config": "b0fbd6db995dfe099042e8c1e03eca2d16758f67bf0bedcf2bef71f188f93a14",
+    ".config": "50b661e050be62721cac0e5a146fb2fb9cfc95623d9b33f6650fd2560845963f",
     "zephyr.dts": "963b24db4151c876c62f0e6a59881f52199055449abd07763dcb69d832f1f8e7"
   },
   "inputs": {
@@ -497,7 +497,7 @@
       }
     },
     "source": {
-      "commit": "9e1b1a65c120e251f89e6b4209a3f1d660243787",
+      "commit": "9077f519b9c5c47b3dd446f56b5b50071865ddfb",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -509,7 +509,7 @@
       "untracked": {}
     }
   },
-  "run_id": "48728671346",
+  "run_id": "48962051774",
   "schema": 1,
   "target": {
     "artifact-name": "MKB-ZeroShift-right",
