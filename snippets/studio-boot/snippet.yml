@@ -1,0 +1,4 @@
+name: studio-boot
+append:
+  EXTRA_DTC_OVERLAY_FILE: studio-boot.overlay
+  EXTRA_CONF_FILE: studio-boot.conf

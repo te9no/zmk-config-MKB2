@@ -1,0 +1,9 @@
+/ {
+    bootloader_trigger: bootloader_trigger {
+        compatible = "zmk,cdc-acm-bootloader-trigger";
+        cdc-port = <&snippet_studio_rpc_usb_uart>;
+    };
+};
+
+/* Studio and the bootloader touch share the single exposed CDC port. */
+&board_cdc_acm_uart { status = "disabled"; };

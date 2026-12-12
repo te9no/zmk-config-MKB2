@@ -3,7 +3,7 @@ include:
 # ZeroShift selectable modules
   - board: xiao_ble//zmk
     shield: MKB_L_Base MKB_L_ZS rgbled_adapter nice_oled
-    snippet: Default cdc-boot cdc-touch studio-rpc-usb-uart mkb-zeroshift scan-guard
+    snippet: Default studio-rpc-usb-uart studio-boot mkb-zeroshift scan-guard
     artifact-name: MKB-ZeroShift-left
   - board: xiao_ble//zmk
     shield: MKB_R_Base MKB_R_ZS rgbled_adapter nice_oled
